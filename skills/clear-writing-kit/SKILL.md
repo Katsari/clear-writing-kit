@@ -1,10 +1,10 @@
 ---
-name: read-it-once
+name: clear-writing-kit
 description: Write and review prose, technical documentation, UI microcopy, and code comments that a reader understands on the first pass. Plain words, no em dashes, no idioms, no AI tells, Diataxis doc structure, actionable UI copy, and comments that say why rather than what. Use whenever drafting, editing, or auditing replies, docs, READMEs, ADRs, PR descriptions, release notes, UI strings, commit messages, comments, or docstrings.
 license: MIT
 ---
 
-# Read it once
+# Clear writing kit
 
 This skill covers every word a person reads: replies, general prose, technical
 documentation, UI copy, commit messages, PR descriptions, code comments, and

@@ -1,4 +1,4 @@
-# Read it once
+# Clear writing kit
 
 Copy the section below into your own `AGENTS.md`, near the top. See
 `always-on/README.md` for which file your agent reads.

@@ -29,10 +29,10 @@ An output style goes into the system prompt itself.
 
 ```bash
 mkdir -p ~/.claude/output-styles
-cp claude-code-output-style.md ~/.claude/output-styles/read-it-once.md
+cp claude-code-output-style.md ~/.claude/output-styles/clear-writing-kit.md
 ```
 
-Run `/config` and pick "Read it once" under output style.
+Run `/config` and pick "Clear writing kit" under output style.
 
 Doing that inside a repo writes `outputStyle` to `.claude/settings.local.json`,
 which applies to that project only. For every project, put it in
@@ -40,7 +40,7 @@ which applies to that project only. For every project, put it in
 
 ```json
 {
-  "outputStyle": "Read it once"
+  "outputStyle": "Clear writing kit"
 }
 ```
 

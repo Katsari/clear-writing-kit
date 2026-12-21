@@ -1,6 +1,6 @@
-# Read it once
+# Clear writing kit
 
-Read it once is a writing skill and always-on style for coding agents. It covers
+Clear writing kit is a writing skill and always-on style for coding agents. It covers
 every word a person reads: chat replies, general prose, technical documentation,
 UI microcopy, commit messages, PR descriptions, code comments, and docstrings.
 It does not cover the code itself.
@@ -24,10 +24,10 @@ progressive-disclosure reference files that load only when a task needs them.
 ## Install
 
 ```bash
-npx skills add https://github.com/Katsari/read-it-once --skill read-it-once
+npx skills add https://github.com/Katsari/clear-writing-kit --skill clear-writing-kit
 ```
 
-Or clone the repository and copy `skills/read-it-once` into your agent's skills
+Or clone the repository and copy `skills/clear-writing-kit` into your agent's skills
 directory:
 
 | Agent | Skills directory |
@@ -81,7 +81,7 @@ exactly.
 ## Structure
 
 ```text
-skills/read-it-once/
+skills/clear-writing-kit/
 ├── SKILL.md                    # 19 core rules, modes, and reference routing
 └── references/
     ├── examples.md             # before and after for rules 1 to 19

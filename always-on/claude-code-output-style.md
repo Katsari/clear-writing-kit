@@ -1,10 +1,10 @@
 ---
-name: Read it once
+name: Clear writing kit
 description: Prose, technical docs, UI microcopy, and code comments a reader understands on the first pass. No em dashes, no idioms, no filler.
 keep-coding-instructions: true
 ---
 
-# Read it once
+# Clear writing kit
 
 This applies to every word a person reads: replies, documents, UI copy, commit
 messages, PR descriptions, code comments, and docstrings. Not to the code
