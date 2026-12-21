@@ -189,7 +189,7 @@ Then check: reading only the first sentence, does the user have the answer?
 
 ## Reference files
 
-Load only the reference file the current task needs:
+Read only the reference file that matches the request:
 
 | Task | Reference |
 | --- | --- |
@@ -197,4 +197,4 @@ Load only the reference file the current task needs:
 | Writing or fixing docstrings (Python, ORM, JS/TS, Vue/Nuxt, Ruby) | `references/docstrings.md` |
 | Structuring READMEs, tutorials, how-to guides, API references, ADRs, PRs, or release notes | `references/technical-docs.md` |
 | Writing or auditing UI copy (buttons, errors, dialogs, toasts, empty states, labels, locales) | `references/ui-microcopy.md` |
-| Auditing (`detect`) or making minimal voice-preserving edits (`edit`) | `references/audit-and-edit.md` |
+| Auditing (`detect`) or making minimal edits that keep the writer's voice (`edit`) | `references/audit-and-edit.md` |

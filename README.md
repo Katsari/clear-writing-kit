@@ -19,7 +19,8 @@ The rules exist for failures like these:
   why the code exists.
 
 There are 19 core rules, three modes (`author`, `edit`, and `detect`), and five
-progressive-disclosure reference files that load only when a task needs them.
+reference files. The agent reads a reference file only when your request covers
+that kind of writing.
 
 ## Install
 
@@ -68,10 +69,12 @@ current conversation, comment only the surprising, assume the reader knows the
 language but not the codebase, use the project's own names, give the docstring a
 real contract with units and side effects, keep comments true.
 
-Specialized guides (loaded on demand from `references/`): Diataxis structure and
-verification for technical docs, ADRs, PRs, and release notes; actionable UI
-microcopy rules and tone matrix; voice-preserving `edit` mode and pattern-citing
-`detect` mode.
+Reference files in `references/` cover three specialized areas.
+`technical-docs.md` uses the Diataxis model (tutorials, how-to guides,
+reference, and explanation) for READMEs, ADRs, PRs, and release notes.
+`ui-microcopy.md` covers buttons, errors, dialogs, toasts, labels, and tone.
+`audit-and-edit.md` explains how to edit a draft while keeping the writer's
+voice, or list defects without rewriting.
 
 The rules hold for the whole session and switch off when you say "normal mode".
 `SKILL.md` also lists the cases where they lose, such as teaching, repo
@@ -88,15 +91,16 @@ skills/clear-writing-kit/
     ├── docstrings.md           # docstring formats per language
     ├── technical-docs.md       # Diataxis docs, ADRs, PRs, and release notes
     ├── ui-microcopy.md         # buttons, errors, dialogs, toasts, labels, tone
-    └── audit-and-edit.md       # voice-preserving edit, detect audits, safety
+    └── audit-and-edit.md       # minimal edits, detect audits, and safety
 
 always-on/
+├── README.md                   # where each agent reads always-on instructions
 ├── AGENTS.md                   # paste into your AGENTS.md
 └── claude-code-output-style.md # Claude Code output style
 ```
 
-The five reference files load only when the task calls for them, so `SKILL.md`
-stays light on a normal run.
+The agent reads a reference file only when a request matches a row in
+`SKILL.md`, so unused guides stay out of context.
 
 ## Credit
 
@@ -105,7 +109,7 @@ deriving rules from how a reader reads plus session persistence,
 `docwriter-org/plain-writing-skill` for the before and after format, the
 Diataxis documentation framework for separating tutorials, how-to guides,
 reference, and explanation, and modern anti-slop and UX content design practices
-for minimal voice-preserving edits and actionable interface copy.
+for minimal edits that keep the writer's voice and for clear interface copy.
 
 ## License
 
