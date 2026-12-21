@@ -34,6 +34,13 @@ rule numbers match `SKILL.md`.
 - After: The parser reads the file and the validator checks the fields. If a
   field is invalid, the writer never saves the record.
 
+- Before: No entry is created when the destination is the same customer, the
+  same branch, a single origin used in full, and nothing has been applied
+  before.
+- After: No entry is created when all four conditions hold: same customer,
+  same branch, a single origin used in full, and no amount applied before.
+  In that case only the linked document changes.
+
 **6. Name the thing you mean**
 - Before: That fixes the problem in most cases.
 - After: Adding the `Authorization` header fixes the 401 on `/api/orders`.
@@ -46,6 +53,19 @@ rule numbers match `SKILL.md`.
 - Before: The index is like a card catalog the optimizer flips through.
 - After: The index is a sorted list of feature names. The optimizer looks up
   which feature matches a request.
+
+- Before: The dialog fires when the button is hit, and the new record is born
+  in draft, consuming the balance of the live account.
+- After: The button opens the dialog. The new record is created in draft, and
+  the balance of the account is reduced by the amount used.
+- Before: The debit leg of the entry lives in the origin branch.
+- After: The debit line of the entry is in the origin branch.
+
+Technical terms stay when they are the exact name of the thing: "debit",
+"entry", "draft" and "branch" are fine above. What goes is the figure, the
+slang that gives a record a body. The same figure does not survive translation
+either. A Spanish text that says "cuenta viva" has copied the English
+"live account" word for word; the reader needs "cuenta con saldo".
 
 The worse version of this failure is a comparison that turns into vocabulary.
 It builds up over a long conversation: a metaphor gets introduced, both sides
