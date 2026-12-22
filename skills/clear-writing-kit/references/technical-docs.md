@@ -18,24 +18,31 @@ to scan and harder to maintain. Identify the reader's need before writing:
 
 ### Type-specific patterns
 
-- **Tutorials (learning-oriented):**
-  - Start the title with a verb ("Build your first edge API").
-  - Follow one path: Goal, Prerequisites, Numbered steps with a verifiable
-    result at each step, Final outcome.
-  - Minimize theory and maximize doing. A beginner must finish without guessing.
-- **How-to guides (task-oriented):**
-  - Name the goal in the title ("Configure Cloudflare D1 bindings").
-  - Assume the reader already knows the basics. Give the shortest reliable path
-    to the goal and link to Reference for extra options.
-- **Reference (information-oriented):**
-  - Match the structure of the code or API. Stay neutral, complete, and
-    scannable with tables, signatures, exact defaults, return types, and error
-    codes.
-  - Keep tutorials and opinions out of reference tables.
-- **Explanation (understanding-oriented):**
-  - Cover architecture, design decisions, tradeoffs, and alternatives that were
-    rejected.
-  - Link to How-to guides or Reference for commands instead of repeating steps.
+**Tutorials (learning-oriented):**
+
+- Start the title with a verb ("Build your first edge API").
+- Follow one path: goal, prerequisites, numbered steps with a verifiable result
+  at each step, and final outcome.
+- Keep theory short and let the reader run commands early, so a beginner can
+  finish without guessing.
+
+**How-to guides (task-oriented):**
+
+- Name the goal in the title ("Configure Cloudflare D1 bindings").
+- Assume the reader already knows the basics. Give the shortest reliable path to
+  the goal and link to reference pages for extra options.
+
+**Reference (information-oriented):**
+
+- Match the structure of the code or API. Stay neutral, complete, and scannable
+  with tables, signatures, exact defaults, return types, and error codes.
+- Keep tutorials and opinions out of reference tables.
+
+**Explanation (understanding-oriented):**
+
+- Cover architecture, design decisions, tradeoffs, and rejected alternatives.
+- Link to how-to guides or reference pages for commands instead of repeating
+  steps.
 
 ## 2. Engineering artifacts (READMEs, ADRs, PRs, release notes)
 

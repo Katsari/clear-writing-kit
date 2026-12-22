@@ -19,13 +19,11 @@ When editing a user's own writing:
 - **Keep the writer's voice.** Preserve their vocabulary, bluntness, humor, and
   rhythm when those choices help the reader. Do not flatten a personal essay or
   engineering note into generic corporate copy.
-- **Check every fact before and after:**
-  - Actors (who performs the action)
-  - Order and conditions ("if", "unless", "after")
-  - Numbers, quantities, units, and thresholds
-  - Certainty and obligation ("must", "may", "can", "proposed" vs "shipped")
-  - Exact identifiers, paths, commands, code blocks, frontmatter, and link
-    targets
+- **Check every fact before and after.** Verify actors (who performs the
+  action), order and conditions ("if", "unless", "after"), numbers and units,
+  certainty and obligation ("must", "may", "can", "proposed" vs "shipped"), and
+  exact identifiers, paths, commands, code blocks, frontmatter, and link
+  targets.
 - **Idempotency check.** Running a second edit pass on your output should change
   nothing.
 - **Output format.** Return the edited text, or edit the file in place when

@@ -1,26 +1,27 @@
 # Clear writing kit
 
-Clear writing kit is a writing skill and always-on style for coding agents. It covers
-every word a person reads: chat replies, general prose, technical documentation,
-UI microcopy, commit messages, PR descriptions, code comments, and docstrings.
-It does not cover the code itself.
+> Agent skill and always-on style guide for prose, technical documentation, UI copy, and code comments.
 
-One test decides all of it. The reader understands each sentence as fast as they
-can read it, and never stops to work out what it means.
+Coding agents often bury the answer under filler, overuse em dashes and buzzwords like "robust" or "seamlessly", write vague UI labels like "Submit", and leave comments that narrate the chat instead of explaining why. Clear writing kit replaces those habits with 19 rules and five on-demand guides covering replies, docs, UI copy, commit messages, and docstrings.
 
-The rules exist for failures like these:
+## Before and after
 
-- The answer arrives in the third paragraph.
-- A word is chosen because it sounds better than the plain one.
-- A metaphor from earlier in the conversation is used as the name of a real
-  file, field, or function.
-- A button, error message, or dialog forces the user to guess what happens next.
-- A comment restates the line below it, or narrates the chat instead of saying
-  why the code exists.
+| Kind | Before | After |
+| --- | --- | --- |
+| **Prose** | It is worth noting that this robust middleware seamlessly leverages caching to elevate performance. | `server/middleware/cache.ts` caches `GET /api/items` responses for 60 seconds in Cloudflare KV. |
+| **UI copy** | Something went wrong. Please click OK to submit. | Could not save your profile. Check your connection and select **Save profile** again. |
+| **Comment** | `// Increment retry counter as requested` | `// Upstream drops the first handshake after idle timeouts (OPS-412).` |
 
-There are 19 core rules, three modes (`author`, `edit`, and `detect`), and five
-reference files. The agent reads a reference file only when your request covers
-that kind of writing.
+> [!TIP]
+> Install the **skill** for writing tasks and domain guides, and add [`always-on/`](./always-on/README.md) if you want the condensed rules loaded on every turn in `AGENTS.md` or a Claude Code output style.
+
+## What it covers
+
+- ✍️ **Plain prose (rules 1 to 12):** Answer first, common words, no em or en dashes, no idioms or developer-slang metaphors, one idea per sentence, and claims verified against the code.
+- 📄 **Technical docs ([`technical-docs.md`](./skills/clear-writing-kit/references/technical-docs.md)):** Diataxis structure (tutorials, how-to guides, reference, and explanation) for READMEs, ADRs, PRs, and release notes.
+- 🎛️ **UI microcopy ([`ui-microcopy.md`](./skills/clear-writing-kit/references/ui-microcopy.md)):** Verb-plus-object buttons, actionable two-sentence errors, clear destructive confirmations, empty states, toasts, and consistent terms.
+- 💬 **Comments and docstrings (rules 13 to 19, [`docstrings.md`](./skills/clear-writing-kit/references/docstrings.md)):** Explain why rather than what, write for a future reader, use the codebase's real names, and document units, side effects, and edge cases.
+- 🔍 **Three modes ([`audit-and-edit.md`](./skills/clear-writing-kit/references/audit-and-edit.md)):** `author` drafts from scratch, `edit` makes the smallest change that keeps the writer's voice, and `detect` lists defects without rewriting.
 
 ## Install
 
@@ -28,8 +29,22 @@ that kind of writing.
 npx skills add https://github.com/Katsari/clear-writing-kit --skill clear-writing-kit
 ```
 
-Or clone the repository and copy `skills/clear-writing-kit` into your agent's skills
-directory:
+## Usage
+
+Ask your agent to draft, revise, or audit text:
+
+```text
+Write the README for this package using clear-writing-kit.
+Audit docs/onboarding.md and list writing defects without rewriting it.
+Review the button labels and error messages in app/pages/settings.vue.
+```
+
+---
+
+<details>
+<summary><strong>Manual install by agent</strong></summary>
+
+Clone this repository and copy `skills/clear-writing-kit` into your agent's skills directory:
 
 | Agent | Skills directory |
 | --- | --- |
@@ -38,54 +53,28 @@ directory:
 | Cursor | `~/.cursor/skills/` |
 | OpenCode | `~/.config/opencode/skills/` |
 
-`SKILL.md` is supported by every major agent, so if yours is not listed, check
-its docs for the skills directory and copy the folder there.
+Any agent that reads `SKILL.md` can load `skills/clear-writing-kit` from its own skills folder.
 
-## Always on
+</details>
 
-A skill loads when the agent decides it is relevant. A writing style needs to be
-present while the agent writes, which is not the same thing. `always-on/` has
-the same rules in condensed form. `AGENTS.md` covers Codex, Cursor, Copilot,
-Devin, Zed, Aider and twenty more. Claude Code gets an output style instead, for
-the reason explained in `always-on/README.md`.
+<details>
+<summary><strong>Always-on setup (AGENTS.md and Claude Code)</strong></summary>
 
-Run both. The always-on file sets the voice for every session. The skill carries
-the reference files and handles work that is specifically about writing, such as
-"rewrite this README", "audit this draft for AI slop", "fix the UI error copy",
-or "fix the docstrings in this module".
+Skills load only when an agent decides a task matches. To apply the condensed 19 rules on every turn, copy the matching file from [`always-on/`](./always-on/README.md):
 
-## The rules, in short
+- **Codex, Cursor, Copilot, Devin, Zed, Aider, Gemini CLI:** paste [`always-on/AGENTS.md`](./always-on/AGENTS.md) near the top of your `AGENTS.md` (or `GEMINI.md`).
+- **Claude Code:** copy [`always-on/claude-code-output-style.md`](./always-on/claude-code-output-style.md) to `~/.claude/output-styles/clear-writing-kit.md` and select it under `/config`. See [`always-on/README.md`](./always-on/README.md) for the full steps.
 
-Prose: answer first, common words (no buzzwords or condescending words like
-"easy" or "simply"), no em dashes, no idioms or figurative phrasal verbs, one
-idea per sentence with varied rhythm, name the thing and the actor, define a
-term or drop it, describe the thing rather than a picture of it (including
-developer slang and literal translations), no filler, no AI sentence shapes or
-pull-quote closers, attribute every claim and pass the portability test, plain
-formatting.
+</details>
 
-Comments: say why not what, write for a future reader rather than for the
-current conversation, comment only the surprising, assume the reader knows the
-language but not the codebase, use the project's own names, give the docstring a
-real contract with units and side effects, keep comments true.
+<details>
+<summary><strong>Repository structure and reference routing</strong></summary>
 
-Reference files in `references/` cover three specialized areas.
-`technical-docs.md` uses the Diataxis model (tutorials, how-to guides,
-reference, and explanation) for READMEs, ADRs, PRs, and release notes.
-`ui-microcopy.md` covers buttons, errors, dialogs, toasts, labels, and tone.
-`audit-and-edit.md` explains how to edit a draft while keeping the writer's
-voice, or list defects without rewriting.
-
-The rules hold for the whole session and switch off when you say "normal mode".
-`SKILL.md` also lists the cases where they lose, such as teaching, repo
-conventions, quoted output, and error messages that have to be reproduced
-exactly.
-
-## Structure
+The agent reads a file in `references/` only when your request matches that task, so unused guides stay out of context.
 
 ```text
 skills/clear-writing-kit/
-├── SKILL.md                    # 19 core rules, modes, and reference routing
+├── SKILL.md                    # 19 core rules, modes, exceptions, and routing
 └── references/
     ├── examples.md             # before and after for rules 1 to 19
     ├── docstrings.md           # docstring formats per language
@@ -94,23 +83,20 @@ skills/clear-writing-kit/
     └── audit-and-edit.md       # minimal edits, detect audits, and safety
 
 always-on/
-├── README.md                   # where each agent reads always-on instructions
-├── AGENTS.md                   # paste into your AGENTS.md
-└── claude-code-output-style.md # Claude Code output style
+├── README.md                   # setup guide per agent
+├── AGENTS.md                   # condensed rules for AGENTS.md
+└── claude-code-output-style.md # condensed rules for Claude Code output style
 ```
 
-The agent reads a reference file only when a request matches a row in
-`SKILL.md`, so unused guides stay out of context.
+</details>
 
-## Credit
+<details>
+<summary><strong>Credit</strong></summary>
 
-Earlier writing skills and frameworks shaped this one: `ayghri/i-have-adhd` for
-deriving rules from how a reader reads plus session persistence,
-`docwriter-org/plain-writing-skill` for the before and after format, the
-Diataxis documentation framework for separating tutorials, how-to guides,
-reference, and explanation, and modern anti-slop and UX content design practices
-for minimal edits that keep the writer's voice and for clear interface copy.
+This skill builds on ideas from `ayghri/i-have-adhd` (reader-first rules and session persistence), `docwriter-org/plain-writing-skill` (before and after examples), the [Diataxis](https://diataxis.fr/) documentation framework, and standard UX content design practices.
+
+</details>
 
 ## License
 
-Released under the MIT license.
+[MIT](./LICENSE)

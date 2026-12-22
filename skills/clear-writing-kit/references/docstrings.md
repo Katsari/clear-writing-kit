@@ -18,7 +18,7 @@ Contents:
 ## Python
 
 Use Google style, because it reads as prose and it renders in most doc tools.
-Follow PEP 257 for the mechanics: triple double quotes, a one line summary, a
+Follow PEP 257 for the mechanics: triple double quotes, a one-line summary, a
 blank line, then the body.
 
 ```python
@@ -142,7 +142,7 @@ const props = defineProps({
 })
 ```
 
-Composables get the same treatment as a function: one line on what it does,
+Document composables like functions: write one line on what the composable does,
 then what it returns and when it runs.
 
 ## Ruby
@@ -164,7 +164,7 @@ def close!(order, closed_at: Time.current)
 
 ## Shared rules
 
-These hold in every language:
+Apply these six rules in every language:
 
 1. The first line is one sentence. No trailing "This function ...".
 2. Say units, currency, time zone, and format. Write "in kilograms", "in UTC",

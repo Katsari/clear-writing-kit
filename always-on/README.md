@@ -1,9 +1,8 @@
 # Always on
 
-A skill loads when the agent decides it is relevant. A writing style has to be
-present while the agent writes, which is not the same thing. This folder holds
-the same 19 rules in condensed form, for the file your agent reads at the start
-of every session.
+A skill loads only when the agent decides a task matches. To apply the 19 rules
+on every turn, copy the condensed file from this folder into the instruction
+file your agent reads at the start of every session.
 
 | Agent                         | Where the rules go                        | File                          |
 | ----------------------------- | ----------------------------------------- | ----------------------------- |

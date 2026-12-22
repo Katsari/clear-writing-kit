@@ -49,13 +49,13 @@ next.
 
 ### Destructive confirmations
 - If the action can be undone, skip the dialog and show a toast with **Undo**.
-- When irreversible, use a confirmation dialog with:
-  - **Title:** Action plus the exact thing (`Delete "Q4 roadmap"?`). Never ask
-    "Are you sure?".
-  - **Body:** One sentence stating what is removed and whether it can be
-    recovered.
-  - **Primary button:** Repeat the destructive verb ("Delete roadmap"), paired
-    with "Cancel".
+- For irreversible actions, use a confirmation dialog with three parts.
+- **Title:** Name the action and the exact thing (`Delete "Q4 roadmap"?`). Never
+  ask "Are you sure?".
+- **Body:** Write one sentence stating what will be removed and whether the user
+  can recover it.
+- **Primary button:** Repeat the destructive verb ("Delete roadmap"), paired
+  with "Cancel".
 
 ### Empty states
 - State what will appear here once populated, and offer one clear primary action
